@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-11T12:30:26.230Z",
-  "generatedAt": "2026-12-11T12:30:26.501Z",
+  "date": "2026-12-11T13:00:25.983Z",
+  "generatedAt": "2026-12-11T13:00:26.169Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.17% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 470943,
+        "valueChangeUsd": -1915850,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -19,11 +19,11 @@
         },
         {
           "kind": "risk",
-          "text": "8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +284% rally just to break even)."
+          "text": "8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +285% rally just to break even)."
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Solana Company at −$336.6M (-73.95%)."
+          "text": "Biggest paper loss: Solana Company at −$336.8M (-73.99%)."
         }
       ],
       "analysis": {
@@ -37,7 +37,7 @@
           "Differences between snapshots reflect changes in CoinGecko-reported holdings; the transactions behind them are not visible in this dataset."
         ],
         "matters": [
-          "Most fragile position: Solana Company — needs +284% to break even; the stress test shows who crosses the line first in a drawdown.",
+          "Most fragile position: Solana Company — needs +285% to break even; the stress test shows who crosses the line first in a drawdown.",
           "Ownership is concentrated: the top 3 companies control 71.7% of the tracked corporate SOL universe."
         ]
       }
@@ -47,35 +47,35 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.1% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -85255975,
+        "valueChangeUsd": -136624179,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
       "findings": [
         {
           "kind": "aggregate",
-          "text": "Public companies hold 1,281,050 BTC worth $59.98B — 6.1% of total supply, across 181 tracked companies."
+          "text": "Public companies hold 1,281,050 BTC worth $59.84B — 6.1% of total supply, across 181 tracked companies."
         },
         {
           "kind": "risk",
-          "text": "80 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +293% rally just to break even)."
+          "text": "80 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +294% rally just to break even)."
         },
         {
           "kind": "cushion",
-          "text": "Thickest cushion: Horizon Kinetics Holding Corp — BTC can fall 72.3% before their stack hits cost basis."
+          "text": "Thickest cushion: Horizon Kinetics Holding Corp — BTC can fall 72.2% before their stack hits cost basis."
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Strategy at −$24.39B (-37.92%)."
+          "text": "Biggest paper loss: Strategy at −$24.48B (-38.06%)."
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$215.0M (+32.53%)."
+          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$213.0M (+32.23%)."
         }
       ],
       "analysis": {
         "established": [
-          "181 public companies report 1,281,050 BTC worth $59.98B — 6.1% of total supply at the snapshot.",
+          "181 public companies report 1,281,050 BTC worth $59.84B — 6.1% of total supply at the snapshot.",
           "90 of 181 companies have a reported cost basis covering 87.1% of tracked value; 0 partial, 82 unreported.",
           "80 of 90 rated treasuries sit below cost basis at the current price."
         ],
@@ -84,7 +84,7 @@
           "Differences between snapshots reflect changes in CoinGecko-reported holdings; the transactions behind them are not visible in this dataset."
         ],
         "matters": [
-          "Most fragile position: The Smarter Web Company PLC — needs +293% to break even; the stress test shows who crosses the line first in a drawdown.",
+          "Most fragile position: The Smarter Web Company PLC — needs +294% to break even; the stress test shows who crosses the line first in a drawdown.",
           "Ownership is concentrated: the top 3 companies control 73.5% of the tracked corporate BTC universe."
         ]
       }
@@ -94,14 +94,14 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.66% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -41986311,
+        "valueChangeUsd": -13923028,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
       "findings": [
         {
           "kind": "aggregate",
-          "text": "Public companies hold 8,149,577 ETH worth $11.84B — 6.66% of total supply, across 35 tracked companies."
+          "text": "Public companies hold 8,149,577 ETH worth $11.83B — 6.66% of total supply, across 35 tracked companies."
         },
         {
           "kind": "risk",
@@ -109,12 +109,12 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Bit Digital at −$263.4M (-58.49%)."
+          "text": "Biggest paper loss: Bit Digital at −$263.6M (-58.54%)."
         }
       ],
       "analysis": {
         "established": [
-          "35 public companies report 8,149,577 ETH worth $11.84B — 6.66% of total supply at the snapshot.",
+          "35 public companies report 8,149,577 ETH worth $11.83B — 6.66% of total supply at the snapshot.",
           "15 of 35 companies have a reported cost basis covering 6.3% of tracked value; 0 partial, 17 unreported.",
           "15 of 15 rated treasuries sit below cost basis at the current price."
         ],
@@ -131,15 +131,15 @@
   ],
   "thread": [
     "🏦 Treasury Brief (SOL)\n\nCorporate treasuries now hold 3.17% of SOL supply — and the break-even map says who blinks first",
-    "• 8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +284% rally just to break even).",
-    "• Biggest paper loss: Solana Company at −$336.6M (-73.95%).",
+    "• 8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +285% rally just to break even).",
+    "• Biggest paper loss: Solana Company at −$336.8M (-73.99%).",
     "🏦 Treasury Brief (BTC)\n\nCorporate treasuries now hold 6.1% of BTC supply — and the break-even map says who blinks first",
-    "• 80 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +293% rally just to break even).",
-    "• Thickest cushion: Horizon Kinetics Holding Corp — BTC can fall 72.3% before their stack hits cost basis.",
-    "• Biggest paper loss: Strategy at −$24.39B (-37.92%).",
+    "• 80 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +294% rally just to break even).",
+    "• Thickest cushion: Horizon Kinetics Holding Corp — BTC can fall 72.2% before their stack hits cost basis.",
+    "• Biggest paper loss: Strategy at −$24.48B (-38.06%).",
     "🏦 Treasury Brief (ETH)\n\nCorporate treasuries now hold 6.66% of ETH supply — and the break-even map says who blinks first",
     "• 15 company treasuries are underwater on cost basis. Deepest: Def Consulting (needs +210% rally just to break even).",
-    "• Biggest paper loss: Bit Digital at −$263.4M (-58.49%).",
+    "• Biggest paper loss: Bit Digital at −$263.6M (-58.54%).",
     "Live dashboard: corporate cost-basis, break-even headroom and the daily brief → Treasury Desk. Data: CoinGecko API."
   ]
 }
