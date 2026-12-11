@@ -13,7 +13,7 @@
 
 - `/companies/public_treasury/{solana,bitcoin,ethereum}` — the core dataset (holdings, entry value, current value, % of supply). The SOL endpoint is a genuinely under-used corner of the API.
 - `/simple/price` for live spot context in every snapshot.
-- Snapshots accumulate recurringly (GitHub Actions every 30 minutes at :17/:47, plus an external dispatcher every 15 minutes) → the "every purchase over time" ledger is built by the tool itself; the history chart is evidence of accumulation.
+- Snapshots accumulate recurringly on a verified 30-minute cadence (GitHub Actions cron at :17/:47, plus an optional external dispatcher with a user-configured interval) → the "every purchase over time" ledger is built by the tool itself; the history chart is evidence of accumulation.
 
 ## Differentiation vs. the starter prompt
 
@@ -35,15 +35,14 @@ The brief's starter idea was a treasury risk tracker. Treasury Desk goes further
 
 ## Deliverable checklist
 
-- [x] Working tool: dashboard (live JSON pipeline — GitHub Actions cron every 30 min, external cron-job.org dispatch every 15 min, local watcher every 30 min)
+- [x] Working tool: dashboard (live JSON pipeline — GitHub Actions cron every 30 min at :17/:47; optional external dispatcher, interval user-configured; local watcher every 30 min on a machine that stays on)
 - [x] Sample output: `public/data/briefs/YYYY-MM-DD.md` (provenance + structured analysis) committed after every run
 - [x] README: setup, methodology, data-integrity model, "How Solana is used", hackathon-era feature list, testing
 - [x] `.env.example` (key never committed; server-side only)
 - [x] Deployed: GitHub Pages + Vercel (public demo)
-- [x] Automated tests: `npm test` — 44/44 passing (escaping, cost-basis classification + plausibility rule, null-safe financial display, stress math, address validation, Wallet Standard account selection, Token-2022 partial-result surfacing, artifact integrity). Note: these are static/logic tests — they do not replace browser, wallet-extension, RPC or external-API integration testing.
+- [x] Automated tests: `npm test` — 48/48 passing (escaping, cost-basis classification + plausibility rule, null-safe financial display, stress math, address validation, Wallet Standard account selection, Token-2022 partial-result surfacing, artifact integrity). Note: these are static/logic tests — they do not replace browser, wallet-extension, RPC or external-API integration testing.
 - [x] Data integrity: reported / partial / unreported cost-basis model; unrated positions excluded from risk metrics
-- [ ] Demo video (60–90s: tabs → headroom ranking → intelligence → stress test → brief → card)
-- [ ] Screenshots (capture after the final UI pass)
+- [x] Screenshots: 4 genuine captures of the live application in `docs/screenshots/`, embedded in README
 
 ## Key safety
 

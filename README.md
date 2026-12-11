@@ -6,6 +6,16 @@ A treasury analytics & media tool for the CoinGecko × Superteam *Long Tail: Ana
 
 Built for the "insight bar": not just the numbers, but what they mean — break-even headroom rankings, an auto-written daily **Treasury Brief**, and shareable stat cards.
 
+## Screenshots
+
+| Dashboard | Intelligence |
+|---|---|
+| ![Main dashboard — SOL treasuries, KPIs, company table](docs/screenshots/01-dashboard.png) | ![Treasury Intelligence — concentration ranking and reported changes](docs/screenshots/02-intelligence.png) |
+
+| Stress test | Solana Intelligence |
+|---|---|
+| ![Stress test — scenario slider and underwater crossings](docs/screenshots/03-stress-test.png) | ![Solana Intelligence — read-only wallet analytics and registry](docs/screenshots/04-solana-intelligence.png) |
+
 ## Features
 
 - **SOL-first** (BTC/ETH comparison tabs) — this is a Solana hackathon.
@@ -47,7 +57,7 @@ The dashboard renders the committed JSON, so the first `npm run update` is requi
 1. Push to a GitHub repo. `.env` is gitignored — the key never commits.
 2. Add repo secret `CG_API_KEY` (Settings → Secrets and variables → Actions).
 3. Settings → Pages → Source: **GitHub Actions**.
-4. The included workflows refresh data every 30 minutes and redeploy the site (GitHub Actions cron at :17/:47; an external cron-job.org dispatcher additionally fires every 15 minutes; a local watcher covers 30-minute cycles). Judges see a live, self-updating dashboard.
+4. The included workflows refresh data every 30 minutes and redeploy the site. Judges see a live, self-updating dashboard. Refresh architecture (all best-effort, 30-minute cadence): GitHub Actions scheduled cron at :17/:47; an optional external dispatcher (cron-job.org) hitting the GitHub workflow_dispatch API — its interval is whatever you configure there (example below uses every 30 minutes; a 15-minute setting is possible but nothing in this repository can guarantee a dispatcher interval); and a local watcher script for machines that stay on.
 
 ## Deploy to Vercel (static, zero-build)
 
@@ -84,7 +94,7 @@ Every 30 minutes it pulls the latest data, snapshots, regenerates the brief, and
 
 ### Or: external cron (optional)
 
-GitHub's scheduler is best-effort and can delay schedules by hours (especially on the hour). For hard cadence, an external dispatcher (cron-job.org) is configured against GitHub's dispatch API — verified: its runs return 204 and produce workflow_dispatch refreshes every 15 minutes. To replicate: create a cron job POSTing to the dispatch endpoint with a `repo`+`workflow` PAT stored only in the cron service:
+GitHub's scheduler is best-effort and can delay schedules by hours (especially on the hour). For hard cadence, an external dispatcher (cron-job.org) can POST to GitHub's dispatch API (its test runs have returned 204, confirming the mechanism works; the interval is whatever is configured in the cron service — nothing here can guarantee it). To replicate: create a cron job POSTing to the dispatch endpoint with a `repo`+`workflow` PAT stored only in the cron service:
 
 1. Create a PAT with `repo` + `workflow` scopes (store it only in the cron service, never in the repo).
 2. Cron-job.org → new cron → `*/30 * * * *` → POST to:
@@ -127,7 +137,7 @@ These features are separate from and additive to the original dashboard.
 ## Testing
 
 ```bash
-npm test     # 44 checks: escaping, cost-basis classification + plausibility
+npm test     # 48 checks: escaping, cost-basis classification + plausibility
              # rule, math, stress scenarios, address validation, Wallet Standard
              # wiring, Token-2022 coverage, RPC failover, aggregate-P&L filtering,
              # heading correctness, Jupiter V2 wiring, artifact integrity
