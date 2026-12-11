@@ -217,6 +217,38 @@ test('treasury data history and latest brief stay timestamp-aligned', () => {
   assert.ok(markdown.includes(`- Snapshot timestamp (UTC): ${latest.t}`), 'markdown brief references latest snapshot');
 });
 
+test('snapshot totals and coverage reconcile with company records', () => {
+  const points = JSON.parse(read('public/data/snapshots.json')).points;
+  const round1 = (n) => Math.round(n * 10) / 10;
+  for (const point of points) {
+    for (const [assetId, asset] of Object.entries(point.assets)) {
+      const companies = asset.companies;
+      const totals = asset.totals;
+      assert.equal(totals.companyCount, companies.length, `${point.t} ${assetId} companyCount`);
+      const sum = (key) => companies.reduce((n, company) => n + (company[key] || 0), 0);
+      assert.ok(Math.abs(sum('holdings') - totals.holdings) <= Math.max(0.0001, companies.length * 0.000051), `${point.t} ${assetId} holdings total`);
+      assert.ok(Math.abs(sum('currentValueUsd') - totals.valueUsd) <= Math.max(5, companies.length * 0.51), `${point.t} ${assetId} value total`);
+      assert.ok(Math.abs(sum('entryValueUsd') - totals.entryValueUsd) <= Math.max(5, companies.length * 0.51), `${point.t} ${assetId} entry total`);
+      for (const company of companies) {
+        if (company.costBasis === 'reported' && company.pnlUsd != null) {
+          assert.ok(Math.abs(company.currentValueUsd - company.entryValueUsd - company.pnlUsd) <= 1, `${point.t} ${assetId} ${company.name} P&L`);
+        }
+      }
+      const coverage = totals.coverage;
+      if (!coverage || !companies.every((company) => company.costBasis != null)) continue; // pre-classification history
+      for (const kind of ['reported', 'partial', 'unreported']) {
+        const count = companies.filter((company) => company.costBasis === kind).length;
+        assert.equal(coverage[`${kind}Count`], count, `${point.t} ${assetId} ${kind} coverage`);
+      }
+      const reported = companies.filter((company) => company.costBasis === 'reported');
+      const holdingsPct = totals.holdings ? round1(reported.reduce((n, c) => n + c.holdings, 0) / totals.holdings * 100) : null;
+      const valuePct = totals.valueUsd ? round1(reported.reduce((n, c) => n + c.currentValueUsd, 0) / totals.valueUsd * 100) : null;
+      assert.equal(coverage.reportedHoldingsPct, holdingsPct, `${point.t} ${assetId} reported holdings coverage`);
+      assert.equal(coverage.valueCoveragePct, valuePct, `${point.t} ${assetId} value coverage`);
+    }
+  }
+});
+
 test('all generated data JSON files parse', () => {
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
