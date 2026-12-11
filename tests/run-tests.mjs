@@ -4,7 +4,7 @@
  * Run: npm test
  */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -198,6 +198,31 @@ test('latest brief includes provenance, methodology and caveats', () => {
   assert.ok(md.includes('not confirmed on-chain transactions'), 'delta caveat');
   assert.ok(md.includes('never assumed cost-free'), 'cost-basis limitation');
   assert.ok(md.includes('What the data establishes'), 'structured analysis');
+});
+
+test('treasury data history and latest brief stay timestamp-aligned', () => {
+  const latest = JSON.parse(read('public/data/latest.json'));
+  const points = JSON.parse(read('public/data/snapshots.json')).points;
+  assert.ok(Number.isFinite(Date.parse(latest.t)), 'latest timestamp is valid');
+  assert.ok(points.length >= 53, 'complete recovered history is retained');
+  const times = points.map((point) => Date.parse(point.t));
+  assert.ok(times.every(Number.isFinite), 'all snapshot timestamps are valid');
+  assert.ok(times.every((time, index) => index === 0 || time > times[index - 1]), 'snapshots are strictly chronological and unique');
+  assert.equal(points.at(-1).t, latest.t, 'latest snapshot matches latest.json');
+
+  const index = JSON.parse(read('public/data/briefs/index.json'));
+  const brief = JSON.parse(read(`public/data/briefs/${index.latest}`));
+  const markdown = read(`public/data/briefs/${index.latest.replace(/\.json$/, '.md')}`);
+  assert.equal(brief.date, latest.t, 'latest brief references latest snapshot');
+  assert.ok(markdown.includes(`- Snapshot timestamp (UTC): ${latest.t}`), 'markdown brief references latest snapshot');
+});
+
+test('all generated data JSON files parse', () => {
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : entry.name.endsWith('.json') ? [full] : [];
+  });
+  for (const file of walk(path.join(root, 'public', 'data'))) JSON.parse(readFileSync(file, 'utf8'));
 });
 
 test('builders parse cleanly', () => {
