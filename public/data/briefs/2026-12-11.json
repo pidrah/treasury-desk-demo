@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-11T00:00:27.519Z",
-  "generatedAt": "2026-12-11T00:00:27.678Z",
+  "date": "2026-12-11T00:02:06.177Z",
+  "generatedAt": "2026-12-11T00:02:06.536Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
