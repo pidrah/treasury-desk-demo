@@ -143,15 +143,16 @@ function toMarkdown(briefs, dateIso) {
     ``,
     `**Provenance**`,
     ``,
-    `- Source: CoinGecko API — /companies/public_treasury/{solana,bitcoin,ethereum} + /simple/price`,
+    `- Primary source: CoinGecko API — /companies/public_treasury/solana + /simple/price`,
     `- Snapshot timestamp (UTC): ${dateIso}`,
-    `- Reports generated: ${briefs.map((b) => b.label).join(', ')}`,
+    `- Primary report: SOL treasury holdings, cost basis and downside risk`,
+    `- Secondary reference: BTC and ETH comparison is collapsed below`,
     `- Data completeness: see cost-basis coverage lines per asset below`,
     `- Methodology: paper P&L = current value − total entry value (CoinGecko-reported, not independently verified). Break-even price = entry value ÷ holdings. Headroom = 1 − break-even ÷ price.`,
     `- Limitations: snapshot deltas are changes in CoinGecko-reported holdings, not confirmed on-chain transactions; positions with unreported or inconsistent entry values are unrated, never assumed cost-free.`,
     ``,
   ];
-  for (const b of briefs) {
+  const appendBrief = (b) => {
     lines.push(`## ${b.label}`, ``, `**${b.headline}**`, ``);
     for (const f of b.findings) lines.push(`- ${f.text}`);
     if (b.analysis) {
@@ -163,6 +164,14 @@ function toMarkdown(briefs, dateIso) {
       for (const f of b.analysis.matters) lines.push(`- ${f}`);
     }
     lines.push('');
+  };
+  const solanaBrief = briefs.find((b) => b.asset === 'solana');
+  if (solanaBrief) appendBrief(solanaBrief);
+  const secondaryBriefs = briefs.filter((b) => b.asset !== 'solana');
+  if (secondaryBriefs.length) {
+    lines.push('<details>', '<summary>Optional BTC &amp; ETH comparison (secondary)</summary>', '');
+    for (const b of secondaryBriefs) appendBrief(b);
+    lines.push('</details>', '');
   }
   lines.push(
     `> ${CAVEAT}`,
@@ -173,11 +182,11 @@ function toMarkdown(briefs, dateIso) {
 
 function toThread(briefs) {
   const tweets = [];
-  for (const b of briefs) {
+  for (const b of briefs.filter((brief) => brief.asset === 'solana')) {
     tweets.push(`🏦 Treasury Brief (${b.label})\n\n${b.headline}`);
     for (const f of b.findings.slice(1, 4)) tweets.push(`• ${f.text}`);
   }
-  tweets.push('Live dashboard: corporate cost-basis, break-even headroom and the daily brief → Treasury Desk. Data: CoinGecko API.');
+  tweets.push('Live Solana treasury dashboard: cost basis, break-even headroom and risk analysis → Treasury Desk. Data: CoinGecko API.');
   return tweets;
 }
 

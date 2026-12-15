@@ -2,7 +2,7 @@
 
 **Public-company crypto exposure, decoded.**
 
-A treasury analytics & media tool for the CoinGecko × Superteam *Long Tail: Analytics, Data & Media* track. It answers one question most trackers ignore: **which public companies hold SOL, BTC and ETH, what did they pay, and how far can price fall before each goes underwater?**
+A Solana treasury analytics & media tool for the CoinGecko × Superteam *Long Tail: Analytics, Data & Media* track. It answers one question most trackers ignore: **which public companies hold SOL, what did they pay, and how far can SOL fall before their treasury goes underwater?**
 
 Built for the "insight bar": not just the numbers, but what they mean — break-even headroom rankings, an auto-written daily **Treasury Brief**, and shareable stat cards.
 
@@ -18,7 +18,8 @@ Built for the "insight bar": not just the numbers, but what they mean — break-
 
 ## Features
 
-- **SOL-first** (BTC/ETH comparison tabs) — this is a Solana hackathon.
+- **Solana-first** treasury analytics, stress testing and wallet intelligence.
+- Optional BTC/ETH comparison stays tucked into a secondary menu and collapsed brief appendix.
 - **Break-even headroom** per company: the price drop each treasury can absorb before its position hits cost basis.
 - **Paper P&L** vs total entry value, per company and in aggregate.
 - **Ownership donut**, **corporate balance-sheet history chart** (built from our own recurring snapshots), **headroom ranking bars**.
@@ -28,7 +29,7 @@ Built for the "insight bar": not just the numbers, but what they mean — break-
 
 ## Data sources
 
-- CoinGecko API (your premium key): `GET /companies/public_treasury/{solana,bitcoin,ethereum}`, `GET /simple/price`.
+- CoinGecko API (your premium key): `GET /companies/public_treasury/solana` and `GET /simple/price` power the main product. BTC/ETH endpoints serve optional comparison context.
 - Optional: public equity quotes (stooq) for reference; fails soft, never required.
 
 ## Run locally
@@ -43,7 +44,7 @@ Refresh data (ties to your key's limits — ~5 calls per run):
 
 ```bash
 npm run snapshot   # pulls treasuries + prices → public/data/latest.json, snapshots.json
-npm run brief      # writes the Treasury Brief (md + json + thread)
+npm run brief      # writes the SOL-first Treasury Brief (md + json + thread)
 npm run update     # both
 ```
 
@@ -57,7 +58,7 @@ The dashboard renders the committed JSON, so the first `npm run update` is requi
 1. Push to a GitHub repo. `.env` is gitignored — the key never commits.
 2. Add repo secret `CG_API_KEY` (Settings → Secrets and variables → Actions).
 3. Settings → Pages → Source: **GitHub Actions**.
-4. The included workflows refresh data every 30 minutes and redeploy the site. Judges see a live, self-updating dashboard. Refresh architecture (all best-effort, 30-minute cadence): GitHub Actions scheduled cron at :17/:47; an optional external dispatcher (cron-job.org) hitting the GitHub workflow_dispatch API — its interval is whatever you configure there (example below uses every 30 minutes; a 15-minute setting is possible but nothing in this repository can guarantee a dispatcher interval); and a local watcher script for machines that stay on.
+4. The included workflow attempts a refresh every 30 minutes and redeploys after new data is committed. It retries failed snapshots three times and fails the run rather than publishing a stale brief; external API availability and GitHub scheduling are not guaranteed. Refresh sources include the scheduled GitHub Actions cron at :17/:47, an optional dispatcher (interval set by you), and a local watcher.
 
 ## Deploy to Vercel (static, zero-build)
 
@@ -137,21 +138,21 @@ Built for the CoinGecko × Superteam *Long Tail: Analytics, Data & Media* track.
 3. **Solana Intelligence tab** — read-only Phantom/wallet-standard connection, SOL + SPL balances via Solana JSON-RPC, address lookup with Solscan/Explorer evidence links, and an evidence-gated verified treasury registry. No transaction is ever requested; wallet data never leaves the browser.
 4. **Structured Treasury Research** — briefs now separate what the data establishes, what remains unknown, and why it matters.
 5. **Data-integrity layer** — cost-basis classification (reported / partial / unreported / n-a), coverage KPIs, and corrected change language (snapshot deltas ≠ confirmed transactions).
-6. **30-minute self-refreshing pipeline** — GitHub Actions snapshot → data commit → auto-redeploy on both hosts.
+6. **30-minute scheduled refresh pipeline** — GitHub Actions snapshot → data commit → auto-redeploy; failed API attempts are reported instead of publishing stale briefs.
 
 These features are separate from and additive to the original dashboard.
 
 ## How Solana is used
 
-- **Asset theme**: SOL is the primary asset of the terminal; BTC & ETH live in a secondary comparison tab.
+- **Asset theme**: SOL is the product focus; BTC & ETH are optional, collapsed comparison context.
 - **On-chain (Solana Intelligence tab)**: wallet discovery follows the **Wallet Standard** spec — `navigator.wallets` when exposed and the `wallet-standard:app-ready` event's `register()` API — connecting via the `standard:connect` feature; legacy injected providers (`window.phantom.solana`) are a fallback. Then read-only JSON-RPC — `getBalance`, `getTokenAccountsByOwner` (both the classic SPL Token program **and Token-2022**, merged), and `getSignaturesForAddress` (recent transactions with dates, status and Solscan/Explorer links). SPL symbols/names are resolved from mint addresses via **Jupiter Tokens V2** (`api.jup.ag`), with graceful degradation on rate limits (shortened mint shown). The RPC layer has **automatic endpoint failover** (2 attempts per endpoint, then rotation); the endpoint selector is a manual override. Addresses are validated (base58, 32–44 chars) before querying. No transaction is ever requested.
-- **Market data**: CoinGecko API — `/companies/public_treasury/{solana,bitcoin,ethereum}` and `/simple/price`.
+- **Market data**: CoinGecko API — `/companies/public_treasury/solana` and `/simple/price` drive the primary experience; BTC/ETH endpoints serve the optional reference view.
 - **Registry policy**: `public/data/solana-treasuries.json` requires address, network, evidence URL, confidence level, verification status and a current review date. **It ships empty** — a wallet is attributed to a company only with independent proof; nothing is inferred.
 
 ## Testing
 
 ```bash
-npm test     # 48 checks: escaping, cost-basis classification + plausibility
+npm test     # 54 checks: escaping, cost-basis classification + plausibility
              # rule, math, stress scenarios, address validation, Wallet Standard
              # wiring, Token-2022 coverage, RPC failover, aggregate-P&L filtering,
              # heading correctness, Jupiter V2 wiring, artifact integrity

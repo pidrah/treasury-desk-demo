@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15T13:00:25.404Z",
-  "generatedAt": "2026-12-15T13:31:55.249Z",
+  "generatedAt": "2026-12-15T13:44:07.171Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -133,13 +133,6 @@
     "🏦 Treasury Brief (SOL)\n\nCorporate treasuries now hold 3.16% of SOL supply — and the break-even map says who blinks first",
     "• 8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +291% rally just to break even).",
     "• Biggest paper loss: Solana Company at −$338.8M (-74.43%).",
-    "🏦 Treasury Brief (BTC)\n\nCorporate treasuries now hold 6.1% of BTC supply — and the break-even map says who blinks first",
-    "• 80 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +227% rally just to break even).",
-    "• Thickest cushion: Horizon Kinetics Holding Corp — BTC can fall 71.7% before their stack hits cost basis.",
-    "• Biggest paper loss: Strategy at −$25.23B (-39.21%).",
-    "🏦 Treasury Brief (ETH)\n\nCorporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
-    "• 15 company treasuries are underwater on cost basis. Deepest: Def Consulting (needs +221% rally just to break even).",
-    "• Biggest paper loss: Bit Digital at −$270.0M (-59.95%).",
-    "Live dashboard: corporate cost-basis, break-even headroom and the daily brief → Treasury Desk. Data: CoinGecko API."
+    "Live Solana treasury dashboard: cost basis, break-even headroom and risk analysis → Treasury Desk. Data: CoinGecko API."
   ]
 }

@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: treasury-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -21,10 +25,14 @@ jobs:
           CG_API_KEY: ${{ secrets.CG_API_KEY }}
         run: |
           for i in 1 2 3; do
-            npm run snapshot && break
+            if npm run snapshot; then
+              exit 0
+            fi
             echo "snapshot attempt $i failed — retrying in 15s"
-            sleep 15
+            if [ "$i" -lt 3 ]; then sleep 15; fi
           done
+          echo "snapshot failed after 3 attempts; refusing to publish a stale brief" >&2
+          exit 1
       - name: Generate Treasury Brief
         run: npm run brief
       - name: Commit data

@@ -200,6 +200,25 @@ test('latest brief includes provenance, methodology and caveats', () => {
   assert.ok(md.includes('What the data establishes'), 'structured analysis');
 });
 
+test('brief keeps SOL primary and BTC/ETH in a collapsed appendix', () => {
+  const idx = JSON.parse(read('public/data/briefs/index.json'));
+  const brief = JSON.parse(read(`public/data/briefs/${idx.latest}`));
+  const md = read(`public/data/briefs/${idx.latest.replace('.json', '.md')}`);
+  assert.equal(brief.briefs[0].asset, 'solana', 'SOL appears first');
+  assert.deepEqual(brief.briefs.map((b) => b.asset), ['solana', 'bitcoin', 'ethereum'], 'reference data remains available');
+  assert.ok(md.indexOf('## SOL') < md.indexOf('<details>'), 'SOL report precedes the collapsed comparison');
+  assert.ok(md.includes('<summary>Optional BTC &amp; ETH comparison (secondary)</summary>'), 'secondary appendix is collapsed');
+  assert.ok(brief.thread.every((line) => !/\b(?:BTC|ETH|Bitcoin|Ethereum)\b/i.test(line)), 'share thread stays Solana-only');
+});
+
+test('BTC/ETH UI access stays behind secondary disclosures', () => {
+  const app = read('public/app.js');
+  const html = read('public/index.html');
+  assert.ok(app.includes('<details class="asset-more"'), 'comparison menu is a disclosure');
+  assert.ok(app.includes('<details class="secondary-brief">'), 'secondary brief is collapsed');
+  assert.ok(html.includes('Latest SOL Treasury Brief'), 'brief heading leads with SOL');
+});
+
 test('treasury data history and latest brief stay timestamp-aligned', () => {
   const latest = JSON.parse(read('public/data/latest.json'));
   const points = JSON.parse(read('public/data/snapshots.json')).points;
@@ -466,6 +485,14 @@ test('snapshot is fresh (< 48h old)', () => {
   const t = new Date(JSON.parse(read('public/data/latest.json')).t).getTime();
   const ageHours = (Date.now() - t) / 3600000;
   assert.ok(ageHours < 48, `snapshot is ${ageHours.toFixed(1)}h old`);
+});
+
+test('refresh workflow serializes runs and fails after exhausted retries', () => {
+  const workflow = read('.github/workflows/refresh.yml');
+  assert.ok(workflow.includes('group: treasury-refresh'), 'refresh runs share a concurrency group');
+  assert.ok(workflow.includes('if npm run snapshot; then'), 'successful snapshot exits retry loop');
+  assert.ok(workflow.includes('snapshot failed after 3 attempts'), 'exhausted retries are reported');
+  assert.ok(workflow.includes('exit 1'), 'failed snapshots stop brief generation and publishing');
 });
 
 // Rollback guard: the working tree must not carry data older than HEAD.

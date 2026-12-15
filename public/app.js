@@ -5,11 +5,10 @@ import { initStress, updateStress, stressShellHtml } from './stress.js';
 import { initSolana } from './solana.js';
 import { pnlCellHtml, riskChip } from './format.js';
 
-// SOL-first asset model: SOL is the primary asset; BTC & ETH share a
-// comparison tab as secondary context.
+// SOL is the primary asset; BTC and ETH remain optional reference data.
 const TABS = [
   { id: 'solana', label: 'SOL', flag: '◎', title: 'SOL treasuries', assets: ['solana'] },
-  { id: 'btc_eth', label: 'BTC & ETH', flag: '₿Ξ', title: 'BTC & ETH treasuries (comparison)', assets: ['bitcoin', 'ethereum'] },
+  { id: 'btc_eth', label: 'BTC & ETH comparison', flag: '₿Ξ', title: 'Optional BTC & ETH comparison', assets: ['bitcoin', 'ethereum'] },
 ];
 const state = { asset: 'solana', latest: null, snapshots: null, brief: null, cardIdx: 0 };
 window.__tdAsset = 'solana';
@@ -49,10 +48,14 @@ function flagFor(country) {
 // riskChip + pnlCellHtml are imported from ./format.js (pure, unit-tested).
 
 function renderTabs() {
-  $('#asset-tabs').innerHTML = TABS.map(
-    (t) => `<button class="tab ${t.id === state.asset ? 'active' : ''}" data-asset="${t.id}">${t.flag} ${t.assets.length > 1 ? t.label : t.label + ' treasuries'}</button>`
-  ).join('');
-  document.querySelectorAll('.tab').forEach((b) =>
+  const [primary, comparison] = TABS;
+  $('#asset-tabs').innerHTML = `
+    <button class="tab ${state.asset === primary.id ? 'active' : ''}" data-asset="${primary.id}">${primary.flag} SOL treasuries</button>
+    <details class="asset-more" ${state.asset === comparison.id ? 'open' : ''}>
+      <summary>Reference markets</summary>
+      <button class="tab tab-secondary ${state.asset === comparison.id ? 'active' : ''}" data-asset="${comparison.id}">${comparison.flag} ${comparison.label}</button>
+    </details>`;
+  document.querySelectorAll('#asset-tabs .tab').forEach((b) =>
     b.addEventListener('click', () => {
       state.asset = b.dataset.asset;
       render();
@@ -142,7 +145,7 @@ function renderFootnotes(a) {
   };
   set('#fn-table', `Source: CoinGecko API — public-company treasury holdings, snapshot of ${t}. Dot markers: green = reported cost basis, amber = partial (inconsistent entry data), grey = unreported (unrated). Snapshot deltas reflect reported holdings, not confirmed transactions.`);
   set('#fn-donut', `Share of ${fmtNum(a.totals.holdings)} ${a.label} across ${a.companies.length} public-company treasuries (CoinGecko public-treasury endpoint). Concentration = share of the tracked corporate ${a.label} universe.`);
-  set('#fn-history', `Top: total USD value of holdings. Bottom: total tokens held — the two diverge whenever price moves without a holdings change. Source: Treasury Desk snapshot ledger — ${pts.length} snapshots, first from ${pts.length ? new Date(pts[0].t).toLocaleDateString('en-US') : '–'}, refreshed every 30 minutes via GitHub Actions.`);
+  set('#fn-history', `Top: total USD value of holdings. Bottom: total tokens held — the two diverge whenever price moves without a holdings change. Source: Treasury Desk snapshot ledger — ${pts.length} snapshots, first from ${pts.length ? new Date(pts[0].t).toLocaleDateString('en-US') : '–'}, refresh scheduled every 30 minutes; API or runner failures can delay updates.`);
   set('#fn-headroom', `Headroom = 1 − break-even ÷ spot price. Negative = below cost basis. Spot at snapshot: $${fmtNum(a.priceUsd)}. Companies with unreported entry values are excluded, not zero-rated.`);
   set('#fn-coverage', `Cost-basis coverage: ${cov.reportedCount ?? 0} reported, ${cov.partialCount ?? 0} partial, ${cov.unreportedCount ?? 0} unreported of ${cov.companyCount ?? 0} companies — ${cov.reportedHoldingsPct ?? '–'}% of tracked holdings, ${cov.valueCoveragePct ?? '–'}% of tracked value. The remainder are unrated, never assumed cost-free.`);
 }
@@ -154,30 +157,34 @@ function renderBrief() {
     box.innerHTML = '<p class="empty">No brief yet — generated automatically with every snapshot.</p>';
     return;
   }
+  const briefs = Array.isArray(b.briefs) ? b.briefs : [];
+  const solanaBrief = briefs.find((ab) => ab.asset === 'solana');
+  const otherBriefs = briefs.filter((ab) => ab.asset !== 'solana');
+  const assetBriefHtml = (ab) => `
+    <div class="b-asset"><h3>${esc(ab.label)}</h3><p style="margin:2px 0 4px;font-weight:600">${esc(ab.headline)}</p><ul>${ab.findings
+      .map((f) => `<li>${esc(f.text)}</li>`)
+      .join('')}</ul>
+      ${
+        ab.analysis
+          ? `<p style="margin:8px 0 2px;font-weight:600;color:var(--accent2)">What the data establishes</p><ul>${ab.analysis.established
+              .map((f) => `<li>${esc(f)}</li>`)
+              .join('')}</ul>` +
+            `<p style="margin:8px 0 2px;font-weight:600;color:var(--warn)">What remains unknown</p><ul>${ab.analysis.unknown
+              .map((f) => `<li>${esc(f)}</li>`)
+              .join('')}</ul>` +
+            `<p style="margin:8px 0 2px;font-weight:600;color:var(--up)">Why it matters</p><ul>${ab.analysis.matters
+              .map((f) => `<li>${esc(f)}</li>`)
+              .join('')}</ul>`
+          : ''
+      }
+    </div>`;
   box.innerHTML =
     `<h3 style="margin:0 0 4px">${new Date(b.date).toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' })}</h3>` +
     `<p class="fn-note" style="margin:0 0 10px">${esc(b.caveat || CAVEAT_TEXT)}</p>` +
-    b.briefs
-      .map(
-        (ab) => `<div class="b-asset"><h3>${ab.label}</h3><p style="margin:2px 0 4px;font-weight:600">${esc(ab.headline)}</p><ul>${ab.findings
-          .map((f) => `<li>${esc(f.text)}</li>`)
-          .join('')}</ul>
-          ${
-            ab.analysis
-              ? `<p style="margin:8px 0 2px;font-weight:600;color:var(--accent2)">What the data establishes</p><ul>${ab.analysis.established
-                  .map((f) => `<li>${esc(f)}</li>`)
-                  .join('')}</ul>` +
-                `<p style="margin:8px 0 2px;font-weight:600;color:var(--warn)">What remains unknown</p><ul>${ab.analysis.unknown
-                  .map((f) => `<li>${esc(f)}</li>`)
-                  .join('')}</ul>` +
-                `<p style="margin:8px 0 2px;font-weight:600;color:var(--up)">Why it matters</p><ul>${ab.analysis.matters
-                  .map((f) => `<li>${esc(f)}</li>`)
-                  .join('')}</ul>`
-              : ''
-          }
-        </div>`
-      )
-      .join('') +
+    (solanaBrief ? assetBriefHtml(solanaBrief) : '<p class="empty">No SOL brief available for this snapshot.</p>') +
+    (otherBriefs.length
+      ? `<details class="secondary-brief"><summary>Optional BTC &amp; ETH reference</summary>${otherBriefs.map(assetBriefHtml).join('')}</details>`
+      : '') +
     '<p class="fn-note" style="margin-top:16px">Methodology: paper P&L = current value − total entry value (as reported by CoinGecko’s public-treasury endpoint). Break-even price = entry value ÷ holdings. Headroom = 1 − break-even ÷ price — the price decline a treasury can absorb before going underwater; negative = below cost basis.</p>';
 
   const idx = state.briefsIndex || { latest: '', dates: [] };
@@ -188,11 +195,11 @@ function renderBrief() {
 
   $('#copy-thread').onclick = async () => {
     try {
-      await navigator.clipboard.writeText(b.thread.join('\n\n———\n\n'));
+      await navigator.clipboard.writeText((b.thread || []).join('\n\n———\n\n'));
       $('#copy-thread').textContent = 'Copied ✓';
       $('#copy-thread').classList.add('copied');
       setTimeout(() => {
-        $('#copy-thread').textContent = 'Copy X thread';
+        $('#copy-thread').textContent = 'Copy Solana thread';
         $('#copy-thread').classList.remove('copied');
       }, 2000);
     } catch {
@@ -367,7 +374,7 @@ function renderCombined() {
     const t = new Date(state.latest.t).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
     root.querySelector('[data-fn-table]').textContent = `Source: CoinGecko API — public-company treasury holdings, snapshot of ${t}. Dot markers: green = reported cost basis, amber = partial (inconsistent entry data), grey = unreported (unrated).`;
     root.querySelector('[data-fn-donut]').textContent = `Share of ${fmtNum(a.totals.holdings)} ${a.label} across ${a.companies.length} public-company treasuries (CoinGecko public-treasury endpoint).`;
-    root.querySelector('[data-fn-history]').textContent = `Top: USD value of holdings. Bottom: tokens held. Source: Treasury Desk snapshot ledger (${pts.length} snapshots, refreshed every 30 minutes). Headroom = 1 − break-even ÷ spot; spot $${fmtNum(a.priceUsd)}.`;
+    root.querySelector('[data-fn-history]').textContent = `Top: USD value of holdings. Bottom: tokens held. Source: Treasury Desk snapshot ledger (${pts.length} snapshots; refresh scheduled every 30 minutes, API/runner failures may delay updates). Headroom = 1 − break-even ÷ spot; spot $${fmtNum(a.priceUsd)}.`;
     root.querySelector('[data-fn-conc]').textContent = `Cost-basis coverage: ${cov.reportedCount ?? 0} reported of ${cov.companyCount ?? 0} companies (${cov.valueCoveragePct ?? '–'}% of tracked value). Remainder partial or unreported — excluded from risk metrics, never assumed cost-free.`;
     root.querySelector('[data-stress-root]').innerHTML = stressShellHtml(id, a);
     updateStress(id, root.querySelector('[data-stress-root]'));
@@ -385,7 +392,7 @@ function render() {
     return;
   }
   $('#alert').classList.add('hidden');
-  $('#updated').textContent = `snapshot ${new Date(state.latest.t).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })} · refreshed every 30 min`;
+  $('#updated').textContent = `snapshot ${new Date(state.latest.t).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })} · scheduled every 30 min`;
 
   // Toggle the SOL view vs the combined BTC & ETH view.
   for (const sel of ['#kpis', '#treasuries', '#history', '#intelligence', '#stress']) {
