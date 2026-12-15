@@ -106,6 +106,12 @@ test('aggregate P&L counts only usable positions', () => {
 
 console.log('\n== Stress test math ==');
 
+test('stress controls and results share the delegated update root', () => {
+  const html = read('public/index.html');
+  assert.match(html, /<section class="panel" id="stress" data-stress-root="solana">/);
+  assert.doesNotMatch(html, /<div class="stress-controls" data-stress-root=/);
+});
+
 const fixture = [
   { name: 'Alpha', holdings: 100, entryValueUsd: 5000, currentValueUsd: 10000, pnlUsd: 5000, headroomPct: 50, breakevenPrice: 50, costBasis: 'reported' },
   { name: 'Beta', holdings: 50, entryValueUsd: 6000, currentValueUsd: 5000, pnlUsd: -1000, headroomPct: -20, breakevenPrice: 120, costBasis: 'reported' },
