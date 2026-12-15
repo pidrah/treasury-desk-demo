@@ -74,9 +74,23 @@ npx vercel --prod   # first run walks through login; picks up ./vercel.json
 ```
 
 Live URLs (verified):
-- GitHub Pages: https://pidrah.github.io/treasury-desk-demo/
-- Vercel: https://deskfortreasury.vercel.app/
-- Canonical source: github.com/phessophissy/treasury-desk (public); demo + hosting: github.com/pidrah/treasury-desk-demo → https://deskfortreasury.vercel.app/
+- **Primary submission app (Vercel):** https://deskfortreasury.vercel.app/
+- **GitHub Pages mirror:** https://pidrah.github.io/treasury-desk-demo/
+- **Canonical source repository:** https://github.com/phessophissy/treasury-desk
+- **Public demo repository:** https://github.com/pidrah/treasury-desk-demo
+
+## Hackathon submission pitch
+
+**One-line thesis:** Treasury Desk answers whether public-company crypto treasuries are above or below their reported cost basis, and how much market downside it takes to change that.
+
+**Suggested 3-minute demo story:**
+
+1. Start on the SOL dashboard and explain live treasury value, cost-basis coverage and aggregate paper P&L.
+2. Open a company row and distinguish reported cost basis from unreported or partial data.
+3. Move the stress-test slider and show which treasuries cross underwater.
+4. Use Treasury Intelligence to explain concentration and reported holdings changes.
+5. Open the Solana tab to demonstrate read-only wallet and address lookup.
+6. Finish with the generated Treasury Brief and shareable stat cards.
 
 ### Note on main-repository Actions status
 

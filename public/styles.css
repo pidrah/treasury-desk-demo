@@ -47,6 +47,8 @@ h1 { font-size: 22px; margin: 0; letter-spacing: .2px; }
   background: var(--panel); border: 1px solid var(--line); color: var(--muted);
 }
 .badge-src { color: var(--accent); border-color: rgba(74,222,128,.3); }
+.badge-src { text-decoration: none; }
+.badge-src:hover { border-color: var(--accent); filter: brightness(1.08); }
 
 .tabs { display: flex; gap: 8px; padding: 16px 32px 0; }
 .tab {

@@ -21,9 +21,16 @@ The brief's starter idea was a treasury risk tracker. Treasury Desk goes further
 
 ## Live URLs (verified)
 
-- Vercel: https://deskfortreasury.vercel.app/
-- GitHub Pages: https://pidrah.github.io/treasury-desk-demo/
-- Canonical source: github.com/phessophissy/treasury-desk (public) · demo + hosting: github.com/pidrah/treasury-desk-demo → https://deskfortreasury.vercel.app/
+- **Primary submission app (Vercel):** https://deskfortreasury.vercel.app/
+- **GitHub Pages mirror:** https://pidrah.github.io/treasury-desk-demo/
+- **Canonical source repository:** https://github.com/phessophissy/treasury-desk
+- **Public demo repository:** https://github.com/pidrah/treasury-desk-demo
+
+## Submission thesis
+
+Treasury Desk asks a more decision-oriented question than "who holds the most crypto?": **How far can SOL, BTC or ETH fall before public-company treasury positions fall below their reported cost basis?**
+
+The 3-minute product story should cover the live treasury KPIs, cost-basis coverage, the stress-test crossing, concentration/holding changes, read-only Solana analytics, and the generated shareable brief.
 
 ## Product structure (SOL-first)
 
