@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-21T01:30:43.569Z",
-  "generatedAt": "2026-12-21T01:30:44.279Z",
+  "date": "2026-12-21T01:33:10.958Z",
+  "generatedAt": "2026-12-21T01:33:11.961Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.16% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -10586918,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -19,7 +19,7 @@
         },
         {
           "kind": "risk",
-          "text": "8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +276% rally just to break even)."
+          "text": "8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +275% rally just to break even)."
         },
         {
           "kind": "pnl",
@@ -37,7 +37,7 @@
           "Differences between snapshots reflect changes in CoinGecko-reported holdings; the transactions behind them are not visible in this dataset."
         ],
         "matters": [
-          "Most fragile position: Solana Company — needs +276% to break even; the stress test shows who crosses the line first in a drawdown.",
+          "Most fragile position: Solana Company — needs +275% to break even; the stress test shows who crosses the line first in a drawdown.",
           "Ownership is concentrated: the top 3 companies control 71.7% of the tracked corporate SOL universe."
         ]
       }
@@ -47,7 +47,7 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.1% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -406644306,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -94,7 +94,7 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -137878019,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -131,7 +131,7 @@
   ],
   "thread": [
     "🏦 Treasury Brief (SOL)\n\nCorporate treasuries now hold 3.16% of SOL supply — and the break-even map says who blinks first",
-    "• 8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +276% rally just to break even).",
+    "• 8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +275% rally just to break even).",
     "• Biggest paper loss: Solana Company at −$334.0M (-73.37%).",
     "Live Solana treasury dashboard: cost basis, break-even headroom and risk analysis → Treasury Desk. Data: CoinGecko API."
   ]
