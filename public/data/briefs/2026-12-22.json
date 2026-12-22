@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-22T07:00:34.347Z",
-  "generatedAt": "2026-12-22T07:00:35.582Z",
+  "date": "2026-12-22T07:01:53.235Z",
+  "generatedAt": "2026-12-22T07:01:54.274Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.16% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -5286357,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -47,7 +47,7 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.11% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -126699125,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -58,7 +58,7 @@
         },
         {
           "kind": "risk",
-          "text": "81 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +234% rally just to break even)."
+          "text": "81 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +235% rally just to break even)."
         },
         {
           "kind": "cushion",
@@ -84,7 +84,7 @@
           "Differences between snapshots reflect changes in CoinGecko-reported holdings; the transactions behind them are not visible in this dataset."
         ],
         "matters": [
-          "Most fragile position: The Smarter Web Company PLC — needs +234% to break even; the stress test shows who crosses the line first in a drawdown.",
+          "Most fragile position: The Smarter Web Company PLC — needs +235% to break even; the stress test shows who crosses the line first in a drawdown.",
           "Ownership is concentrated: the top 3 companies control 73.5% of the tracked corporate BTC universe."
         ]
       }
@@ -94,7 +94,7 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -80722558,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
