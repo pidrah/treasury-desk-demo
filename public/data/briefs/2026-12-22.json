@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-22T14:57:42.482Z",
-  "generatedAt": "2026-12-22T14:57:43.297Z",
+  "date": "2026-12-22T15:00:34.229Z",
+  "generatedAt": "2026-12-22T15:00:35.313Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.16% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 2585177,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -19,7 +19,7 @@
         },
         {
           "kind": "risk",
-          "text": "8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +284% rally just to break even)."
+          "text": "8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +283% rally just to break even)."
         },
         {
           "kind": "pnl",
@@ -37,7 +37,7 @@
           "Differences between snapshots reflect changes in CoinGecko-reported holdings; the transactions behind them are not visible in this dataset."
         ],
         "matters": [
-          "Most fragile position: Solana Company — needs +284% to break even; the stress test shows who crosses the line first in a drawdown.",
+          "Most fragile position: Solana Company — needs +283% to break even; the stress test shows who crosses the line first in a drawdown.",
           "Ownership is concentrated: the top 3 companies control 71.7% of the tracked corporate SOL universe."
         ]
       }
@@ -47,7 +47,7 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.11% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 103305366,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -62,7 +62,7 @@
         },
         {
           "kind": "cushion",
-          "text": "Thickest cushion: Horizon Kinetics Holding Corp — BTC can fall 71.3% before their stack hits cost basis."
+          "text": "Thickest cushion: Horizon Kinetics Holding Corp — BTC can fall 71.4% before their stack hits cost basis."
         },
         {
           "kind": "pnl",
@@ -94,7 +94,7 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -4157989,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -131,7 +131,7 @@
   ],
   "thread": [
     "🏦 Treasury Brief (SOL)\n\nCorporate treasuries now hold 3.16% of SOL supply — and the break-even map says who blinks first",
-    "• 8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +284% rally just to break even).",
+    "• 8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +283% rally just to break even).",
     "• Biggest paper loss: Solana Company at −$336.5M (-73.94%).",
     "Live Solana treasury dashboard: cost basis, break-even headroom and risk analysis → Treasury Desk. Data: CoinGecko API."
   ]
