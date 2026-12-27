@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-27T01:54:34.366Z",
-  "generatedAt": "2026-12-27T01:54:35.853Z",
+  "date": "2026-12-27T02:00:48.174Z",
+  "generatedAt": "2026-12-27T02:00:49.270Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.15% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 159516,
+        "valueChangeUsd": -125552,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -47,7 +47,7 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.11% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -28754230,
+        "valueChangeUsd": -3915812,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -70,7 +70,7 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$260.6M (+39.42%)."
+          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$260.5M (+39.41%)."
         }
       ],
       "analysis": {
@@ -94,7 +94,7 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -4415134,
+        "valueChangeUsd": 2169618,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -109,7 +109,7 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Bit Digital at −$247.2M (-54.89%)."
+          "text": "Biggest paper loss: Bit Digital at −$247.1M (-54.88%)."
         }
       ],
       "analysis": {
