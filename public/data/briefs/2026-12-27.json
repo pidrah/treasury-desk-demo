@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-27T11:00:33.828Z",
-  "generatedAt": "2026-12-27T11:00:35.132Z",
+  "date": "2026-12-27T11:30:29.895Z",
+  "generatedAt": "2026-12-27T11:30:31.124Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.15% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -1705410,
+        "valueChangeUsd": -937821,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -23,7 +23,7 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Solana Company at −$330.7M (-72.65%)."
+          "text": "Biggest paper loss: Solana Company at −$330.8M (-72.67%)."
         }
       ],
       "analysis": {
@@ -47,14 +47,14 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.11% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -39008858,
+        "valueChangeUsd": -57821401,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
       "findings": [
         {
           "kind": "aggregate",
-          "text": "Public companies hold 1,283,317 BTC worth $63.86B — 6.11% of total supply, across 181 tracked companies."
+          "text": "Public companies hold 1,283,317 BTC worth $63.80B — 6.11% of total supply, across 181 tracked companies."
         },
         {
           "kind": "risk",
@@ -66,16 +66,16 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Strategy at −$21.87B (-33.95%)."
+          "text": "Biggest paper loss: Strategy at −$21.91B (-34.01%)."
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$270.1M (+40.87%)."
+          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$269.3M (+40.74%)."
         }
       ],
       "analysis": {
         "established": [
-          "181 public companies report 1,283,317 BTC worth $63.86B — 6.11% of total supply at the snapshot.",
+          "181 public companies report 1,283,317 BTC worth $63.80B — 6.11% of total supply at the snapshot.",
           "90 of 181 companies have a reported cost basis covering 87.2% of tracked value; 0 partial, 82 unreported.",
           "78 of 90 rated treasuries sit below cost basis at the current price."
         ],
@@ -94,7 +94,7 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -16698046,
+        "valueChangeUsd": -7252145,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -109,7 +109,7 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Bit Digital at −$245.5M (-54.53%)."
+          "text": "Biggest paper loss: Bit Digital at −$245.7M (-54.55%)."
         }
       ],
       "analysis": {
@@ -132,7 +132,7 @@
   "thread": [
     "🏦 Treasury Brief (SOL)\n\nCorporate treasuries now hold 3.15% of SOL supply — and the break-even map says who blinks first",
     "• 8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +266% rally just to break even).",
-    "• Biggest paper loss: Solana Company at −$330.7M (-72.65%).",
+    "• Biggest paper loss: Solana Company at −$330.8M (-72.67%).",
     "Live Solana treasury dashboard: cost basis, break-even headroom and risk analysis → Treasury Desk. Data: CoinGecko API."
   ]
 }
