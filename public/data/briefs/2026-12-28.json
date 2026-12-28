@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-28T22:58:47.669Z",
-  "generatedAt": "2026-12-28T22:58:49.203Z",
+  "date": "2026-12-28T23:00:32.692Z",
+  "generatedAt": "2026-12-28T23:00:34.380Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.15% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 4556010,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -47,7 +47,7 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.11% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 54329838,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -58,7 +58,7 @@
         },
         {
           "kind": "risk",
-          "text": "80 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +208% rally just to break even)."
+          "text": "79 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +208% rally just to break even)."
         },
         {
           "kind": "cushion",
@@ -77,7 +77,7 @@
         "established": [
           "181 public companies report 1,283,317 BTC worth $62.39B — 6.11% of total supply at the snapshot.",
           "90 of 181 companies have a reported cost basis covering 87.2% of tracked value; 0 partial, 82 unreported.",
-          "80 of 90 rated treasuries sit below cost basis at the current price."
+          "79 of 90 rated treasuries sit below cost basis at the current price."
         ],
         "unknown": [
           "82 companies (incl. Bitcoin Standard Treasury Company, Bullish, MARA Holdings…) report no usable entry value — unrated, never assumed cost-free.",
@@ -94,7 +94,7 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 32383808,
+        "valueChangeUsd": 0,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
