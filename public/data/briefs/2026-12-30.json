@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-30T01:30:29.820Z",
-  "generatedAt": "2026-12-30T01:30:31.766Z",
+  "date": "2026-12-30T01:39:24.481Z",
+  "generatedAt": "2026-12-30T01:39:26.247Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.15% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 1557503,
+        "valueChangeUsd": -312208,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -47,14 +47,14 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.11% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 4430755,
+        "valueChangeUsd": 28070878,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
       "findings": [
         {
           "kind": "aggregate",
-          "text": "Public companies hold 1,283,317 BTC worth $61.80B — 6.11% of total supply, across 181 tracked companies."
+          "text": "Public companies hold 1,283,317 BTC worth $61.82B — 6.11% of total supply, across 181 tracked companies."
         },
         {
           "kind": "risk",
@@ -66,16 +66,16 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Strategy at −$23.24B (-36.08%)."
+          "text": "Biggest paper loss: Strategy at −$23.23B (-36.06%)."
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$240.0M (+36.32%)."
+          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$240.5M (+36.38%)."
         }
       ],
       "analysis": {
         "established": [
-          "181 public companies report 1,283,317 BTC worth $61.80B — 6.11% of total supply at the snapshot.",
+          "181 public companies report 1,283,317 BTC worth $61.82B — 6.11% of total supply at the snapshot.",
           "90 of 181 companies have a reported cost basis covering 87.2% of tracked value; 0 partial, 82 unreported.",
           "80 of 90 rated treasuries sit below cost basis at the current price."
         ],
@@ -94,7 +94,7 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 7716824,
+        "valueChangeUsd": -661348,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
