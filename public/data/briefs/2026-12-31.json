@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-31T10:42:26.428Z",
-  "generatedAt": "2026-12-31T10:42:28.737Z",
+  "date": "2026-12-31T11:00:34.205Z",
+  "generatedAt": "2026-12-31T11:00:35.774Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.15% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 3427287,
+        "valueChangeUsd": -1307419,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -23,7 +23,7 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Solana Company at −$329.7M (-72.43%)."
+          "text": "Biggest paper loss: Solana Company at −$329.8M (-72.46%)."
         }
       ],
       "analysis": {
@@ -47,18 +47,18 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.11% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 252320042,
+        "valueChangeUsd": -104287185,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
       "findings": [
         {
           "kind": "aggregate",
-          "text": "Public companies hold 1,283,317 BTC worth $65.37B — 6.11% of total supply, across 181 tracked companies."
+          "text": "Public companies hold 1,283,317 BTC worth $65.27B — 6.11% of total supply, across 181 tracked companies."
         },
         {
           "kind": "risk",
-          "text": "78 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +194% rally just to break even)."
+          "text": "78 company treasuries are underwater on cost basis. Deepest: The Smarter Web Company PLC (needs +195% rally just to break even)."
         },
         {
           "kind": "cushion",
@@ -66,16 +66,16 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Strategy at −$20.86B (-32.39%)."
+          "text": "Biggest paper loss: Strategy at −$20.93B (-32.49%)."
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$292.2M (+44.20%)."
+          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$290.7M (+43.97%)."
         }
       ],
       "analysis": {
         "established": [
-          "181 public companies report 1,283,317 BTC worth $65.37B — 6.11% of total supply at the snapshot.",
+          "181 public companies report 1,283,317 BTC worth $65.27B — 6.11% of total supply at the snapshot.",
           "90 of 181 companies have a reported cost basis covering 87.2% of tracked value; 0 partial, 82 unreported.",
           "78 of 90 rated treasuries sit below cost basis at the current price."
         ],
@@ -84,7 +84,7 @@
           "Differences between snapshots reflect changes in CoinGecko-reported holdings; the transactions behind them are not visible in this dataset."
         ],
         "matters": [
-          "Most fragile position: The Smarter Web Company PLC — needs +194% to break even; the stress test shows who crosses the line first in a drawdown.",
+          "Most fragile position: The Smarter Web Company PLC — needs +195% to break even; the stress test shows who crosses the line first in a drawdown.",
           "Ownership is concentrated: the top 3 companies control 73.5% of the tracked corporate BTC universe."
         ]
       }
@@ -94,14 +94,14 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 26444890,
+        "valueChangeUsd": -13211562,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
       "findings": [
         {
           "kind": "aggregate",
-          "text": "Public companies hold 8,164,809 ETH worth $13.34B — 6.67% of total supply, across 35 tracked companies."
+          "text": "Public companies hold 8,164,809 ETH worth $13.32B — 6.67% of total supply, across 35 tracked companies."
         },
         {
           "kind": "risk",
@@ -109,20 +109,20 @@
         },
         {
           "kind": "cushion",
-          "text": "Thickest cushion: Galaxy Digital Holdings Ltd — ETH can fall 0.9% before their stack hits cost basis."
+          "text": "Thickest cushion: Galaxy Digital Holdings Ltd — ETH can fall 0.8% before their stack hits cost basis."
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Bit Digital at −$240.2M (-53.34%)."
+          "text": "Biggest paper loss: Bit Digital at −$240.4M (-53.38%)."
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper gain: Galaxy Digital Holdings Ltd at +$1.5M (+0.96%)."
+          "text": "Biggest paper gain: Galaxy Digital Holdings Ltd at +$1.4M (+0.86%)."
         }
       ],
       "analysis": {
         "established": [
-          "35 public companies report 8,164,809 ETH worth $13.34B — 6.67% of total supply at the snapshot.",
+          "35 public companies report 8,164,809 ETH worth $13.32B — 6.67% of total supply at the snapshot.",
           "15 of 35 companies have a reported cost basis covering 6.3% of tracked value; 0 partial, 17 unreported.",
           "14 of 15 rated treasuries sit below cost basis at the current price."
         ],
@@ -140,7 +140,7 @@
   "thread": [
     "🏦 Treasury Brief (SOL)\n\nCorporate treasuries now hold 3.15% of SOL supply — and the break-even map says who blinks first",
     "• 8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +263% rally just to break even).",
-    "• Biggest paper loss: Solana Company at −$329.7M (-72.43%).",
+    "• Biggest paper loss: Solana Company at −$329.8M (-72.46%).",
     "Live Solana treasury dashboard: cost basis, break-even headroom and risk analysis → Treasury Desk. Data: CoinGecko API."
   ]
 }
