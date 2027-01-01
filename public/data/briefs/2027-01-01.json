@@ -1,6 +1,6 @@
 {
-  "date": "2027-01-01T05:30:25.633Z",
-  "generatedAt": "2027-01-01T05:30:27.628Z",
+  "date": "2027-01-01T06:00:31.558Z",
+  "generatedAt": "2027-01-01T06:00:33.452Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.15% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": -165647,
+        "valueChangeUsd": -499798,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -23,7 +23,7 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Solana Company at −$331.5M (-72.84%)."
+          "text": "Biggest paper loss: Solana Company at −$331.6M (-72.85%)."
         }
       ],
       "analysis": {
@@ -47,7 +47,7 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.11% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 2829945,
+        "valueChangeUsd": 3553125,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -70,7 +70,7 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$257.9M (+39.01%)."
+          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$257.9M (+39.02%)."
         }
       ],
       "analysis": {
@@ -94,7 +94,7 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 21515935,
+        "valueChangeUsd": 4320233,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -109,7 +109,7 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Bit Digital at −$245.6M (-54.55%)."
+          "text": "Biggest paper loss: Bit Digital at −$245.6M (-54.53%)."
         }
       ],
       "analysis": {
@@ -132,7 +132,7 @@
   "thread": [
     "🏦 Treasury Brief (SOL)\n\nCorporate treasuries now hold 3.15% of SOL supply — and the break-even map says who blinks first",
     "• 8 company treasuries are underwater on cost basis. Deepest: Solana Company (needs +268% rally just to break even).",
-    "• Biggest paper loss: Solana Company at −$331.5M (-72.84%).",
+    "• Biggest paper loss: Solana Company at −$331.6M (-72.85%).",
     "Live Solana treasury dashboard: cost basis, break-even headroom and risk analysis → Treasury Desk. Data: CoinGecko API."
   ]
 }
