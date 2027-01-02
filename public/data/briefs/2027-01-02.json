@@ -1,6 +1,6 @@
 {
-  "date": "2027-01-02T10:30:23.766Z",
-  "generatedAt": "2027-01-02T10:30:25.874Z",
+  "date": "2027-01-02T11:00:27.946Z",
+  "generatedAt": "2027-01-02T11:00:30.053Z",
   "caveat": "Snapshot deltas reflect changes in CoinGecko-reported holdings between snapshots — not confirmed on-chain transactions. Companies without a reported entry value are unrated on cost basis.",
   "briefs": [
     {
@@ -8,7 +8,7 @@
       "label": "SOL",
       "headline": "Corporate treasuries now hold 3.15% of SOL supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 727052,
+        "valueChangeUsd": -33880,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
@@ -47,14 +47,14 @@
       "label": "BTC",
       "headline": "Corporate treasuries now hold 6.11% of BTC supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 258384448,
+        "valueChangeUsd": -62344542,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
       "findings": [
         {
           "kind": "aggregate",
-          "text": "Public companies hold 1,283,317 BTC worth $60.56B — 6.11% of total supply, across 181 tracked companies."
+          "text": "Public companies hold 1,283,317 BTC worth $60.50B — 6.11% of total supply, across 181 tracked companies."
         },
         {
           "kind": "risk",
@@ -62,20 +62,20 @@
         },
         {
           "kind": "cushion",
-          "text": "Thickest cushion: Horizon Kinetics Holding Corp — BTC can fall 72.5% before their stack hits cost basis."
+          "text": "Thickest cushion: Horizon Kinetics Holding Corp — BTC can fall 72.4% before their stack hits cost basis."
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Strategy at −$24.07B (-37.36%)."
+          "text": "Biggest paper loss: Strategy at −$24.11B (-37.43%)."
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$222.0M (+33.59%)."
+          "text": "Biggest paper gain: Space Exploration Technologies Corp. at +$221.1M (+33.46%)."
         }
       ],
       "analysis": {
         "established": [
-          "181 public companies report 1,283,317 BTC worth $60.56B — 6.11% of total supply at the snapshot.",
+          "181 public companies report 1,283,317 BTC worth $60.50B — 6.11% of total supply at the snapshot.",
           "90 of 181 companies have a reported cost basis covering 87.2% of tracked value; 0 partial, 82 unreported.",
           "80 of 90 rated treasuries sit below cost basis at the current price."
         ],
@@ -94,14 +94,14 @@
       "label": "ETH",
       "headline": "Corporate treasuries now hold 6.67% of ETH supply — and the break-even map says who blinks first",
       "deltas": {
-        "valueChangeUsd": 12292892,
+        "valueChangeUsd": -14277007,
         "dominanceChangePct": 0,
         "holdingMoves": []
       },
       "findings": [
         {
           "kind": "aggregate",
-          "text": "Public companies hold 8,164,809 ETH worth $12.47B — 6.67% of total supply, across 35 tracked companies."
+          "text": "Public companies hold 8,164,809 ETH worth $12.45B — 6.67% of total supply, across 35 tracked companies."
         },
         {
           "kind": "risk",
@@ -109,12 +109,12 @@
         },
         {
           "kind": "pnl",
-          "text": "Biggest paper loss: Bit Digital at −$253.9M (-56.38%)."
+          "text": "Biggest paper loss: Bit Digital at −$254.1M (-56.43%)."
         }
       ],
       "analysis": {
         "established": [
-          "35 public companies report 8,164,809 ETH worth $12.47B — 6.67% of total supply at the snapshot.",
+          "35 public companies report 8,164,809 ETH worth $12.45B — 6.67% of total supply at the snapshot.",
           "15 of 35 companies have a reported cost basis covering 6.3% of tracked value; 0 partial, 17 unreported.",
           "15 of 15 rated treasuries sit below cost basis at the current price."
         ],
